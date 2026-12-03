@@ -143,3 +143,10 @@ exports.login = async (req, res) => {
         });
     }
 };
+
+// Logout the current user
+exports.logout = (req, res) => {
+    return res.status(200).json({
+        message: 'Logout successful!'
+    });
+};
