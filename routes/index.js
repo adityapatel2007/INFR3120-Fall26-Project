@@ -2,7 +2,7 @@ var express = require('express');
 var router = express.Router();
 
 const Expense = require('../models/Expense');
-
+const authenticateToken = require('../middleware/authMiddleware');
 // GET - Homepage
 router.get('/', function(req, res) {
   res.render('index', {
@@ -91,5 +91,68 @@ router.post('/expenses', async function(req, res, next) {
 router.get('/test', function(req, res) {
   res.send('StudentWallet routes are working!');
 });
+// GET - Retrieve expense for editing (protected)
+router.get('/expenses/:id/edit', authenticateToken, async function(req, res, next) {
+    try {
+        const expense = await Expense.findById(req.params.id);
 
+        if (!expense) {
+            return res.status(404).json({
+                message: 'Expense not found.'
+            });
+        }
+
+        res.json(expense);
+
+    } catch (error) {
+        next(error);
+    }
+});
+
+// PUT - Update expense (protected)
+router.put('/expenses/:id', authenticateToken, async function(req, res, next) {
+    try {
+        const { name, amount, category, date, description } = req.body;
+
+        const expense = await Expense.findByIdAndUpdate(
+            req.params.id,
+            { name, amount, category, date, description },
+            { new: true, runValidators: true }
+        );
+
+        if (!expense) {
+            return res.status(404).json({
+                message: 'Expense not found.'
+            });
+        }
+
+        res.json({
+            message: 'Expense updated successfully!',
+            expense: expense
+        });
+
+    } catch (error) {
+        next(error);
+    }
+});
+
+// DELETE - Delete expense (protected)
+router.delete('/expenses/:id', authenticateToken, async function(req, res, next) {
+    try {
+        const expense = await Expense.findByIdAndDelete(req.params.id);
+
+        if (!expense) {
+            return res.status(404).json({
+                message: 'Expense not found.'
+            });
+        }
+
+        res.json({
+            message: 'Expense deleted successfully!'
+        });
+
+    } catch (error) {
+        next(error);
+    }
+});
 module.exports = router;
