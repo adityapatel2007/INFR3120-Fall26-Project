@@ -1,1 +1,50 @@
-<p>navbar works!</p>
+<header class="navbar">
+
+  <div class="nav-container">
+
+    <a routerLink="/" class="brand">
+      <img
+        src="/studentwalletlogo.jpg"
+        alt="StudentWallet Logo">
+    </a>
+
+    <nav class="nav-links">
+
+      <a routerLink="/"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Home
+      </a>
+
+      <a routerLink="/dashboard"
+         routerLinkActive="active">
+        Dashboard
+      </a>
+
+      <a routerLink="/add-expense"
+         routerLinkActive="active">
+        Add Expense
+      </a>
+
+      @if (auth.isLoggedIn()) {
+
+        <button
+          type="button"
+          class="logout-btn"
+          (click)="logout()">
+          Logout
+        </button>
+
+      } @else {
+
+        <a routerLink="/login" class="login-btn">
+          Login
+        </a>
+
+      }
+
+    </nav>
+
+  </div>
+
+</header>
