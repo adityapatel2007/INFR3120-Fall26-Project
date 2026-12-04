@@ -1,6 +1,14 @@
 const mongoose = require('mongoose');
 
 const expenseSchema = new mongoose.Schema({
+
+  user: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true,
+    index: true
+  },
+
   name: {
     type: String,
     required: true,
@@ -37,6 +45,7 @@ const expenseSchema = new mongoose.Schema({
     maxlength: 500,
     default: ''
   }
+
 }, {
   timestamps: true
 });

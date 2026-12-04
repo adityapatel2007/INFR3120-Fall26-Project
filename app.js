@@ -14,6 +14,7 @@ var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var authRouter = require('./routes/auth');
 var protectedRouter = require('./routes/protected');
+var expenseRouter = require('./routes/expenses');
 
 // Initialize Express
 var app = express();
@@ -45,6 +46,7 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/protected', protectedRouter);
+app.use('/api/expenses', expenseRouter);
 
 // Catch 404 and forward to error handler
 app.use(function(req, res, next) {

@@ -1,7 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
+import { finalize, timeout } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -13,6 +14,7 @@ export class Login {
 
   private auth = inject(Auth);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   email = '';
   password = '';
@@ -30,19 +32,28 @@ export class Login {
 
     this.loading = true;
 
-    this.auth.login(this.email, this.password).subscribe({
+    this.auth.login(this.email.trim(), this.password)
+      .pipe(
+        timeout(15000),
+        finalize(() => {
+          this.loading = false;
+          this.cdr.markForCheck();
+        })
+      )
+      .subscribe({
 
-      next: () => {
-        this.loading = false;
-        this.router.navigate(['/']);
-      },
+        next: () => {
+          this.router.navigate(['/']);
+        },
 
-      error: (error) => {
-        this.loading = false;
-        this.errorMessage =
-          error.error?.message || 'Unable to log in. Please try again.';
-      }
+        error: (error) => {
+          this.errorMessage =
+            error.error?.message ||
+            'Unable to log in. Please try again.';
 
-    });
+          this.cdr.markForCheck();
+        }
+
+      });
   }
 }
