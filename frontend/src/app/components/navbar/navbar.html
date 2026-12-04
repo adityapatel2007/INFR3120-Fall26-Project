@@ -1,1 +1,18 @@
-<p>navbar works!</p>
+
+<nav class="navbar">
+  <a routerLink="/" class="brand">StudentWallet</a>
+
+  <div class="nav-links">
+    <a routerLink="/">Home</a>
+
+    @if (auth.isLoggedIn()) {
+      <button class="logout-btn" (click)="logout()">
+        Logout
+      </button>
+    } @else {
+      <a routerLink="/login" class="login-btn">
+        Login
+      </a>
+    }
+  </div>
+</nav>
