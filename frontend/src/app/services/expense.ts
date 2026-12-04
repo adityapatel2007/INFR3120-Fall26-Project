@@ -35,7 +35,7 @@ export class Expense {
   private http = inject(HttpClient);
   private auth = inject(Auth);
 
-  private apiUrl = 'http://localhost:3000/api/expenses';
+  private apiUrl = 'https://studentwallet-backend-khvn.onrender.com/api/expenses';
 
   // Attach JWT to each API request
   private getHeaders(): HttpHeaders {

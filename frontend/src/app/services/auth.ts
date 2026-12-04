@@ -19,7 +19,7 @@ export class Auth {
 
   private http = inject(HttpClient);
 
-  private apiUrl = 'http://localhost:3000/api/auth';
+  private apiUrl = 'https://studentwallet-backend-khvn.onrender.com/api/auth';
 
   private token = signal<string | null>(
     localStorage.getItem('token')
