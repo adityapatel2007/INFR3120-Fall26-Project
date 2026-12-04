@@ -1,1 +1,151 @@
-<p>update-expense works!</p>
+<div class="expense-container">
+
+  <div class="expense-card">
+
+    <h1>Update Expense</h1>
+
+    <p class="subtitle">
+      Edit your existing expense information.
+    </p>
+
+    @if (errorMessage()) {
+      <div class="error-message" role="alert">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    @if (loading()) {
+
+      <p class="loading-message">
+        Loading expense information...
+      </p>
+
+    } @else if (expenseLoaded()) {
+
+      <form (ngSubmit)="onSubmit()" #expenseForm="ngForm">
+
+        <!-- Expense name -->
+        <div class="form-group">
+
+          <label for="name">Expense Name *</label>
+
+          <input
+            type="text"
+            id="name"
+            name="name"
+            [(ngModel)]="name"
+            maxlength="100"
+            required
+          >
+
+        </div>
+
+        <!-- Amount -->
+        <div class="form-group">
+
+          <label for="amount">Amount (CAD) *</label>
+
+          <input
+            type="number"
+            id="amount"
+            name="amount"
+            [(ngModel)]="amount"
+            min="0.01"
+            step="0.01"
+            required
+          >
+
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+
+          <label for="category">Category *</label>
+
+          <select
+            id="category"
+            name="category"
+            [(ngModel)]="category"
+            required
+          >
+
+            @for (category of categories; track category) {
+
+              <option [value]="category">
+                {{ category }}
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+        <!-- Date -->
+        <div class="form-group">
+
+          <label for="date">Expense Date *</label>
+
+          <input
+            type="date"
+            id="date"
+            name="date"
+            [(ngModel)]="date"
+            required
+          >
+
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+
+          <label for="description">
+            Description (Optional)
+          </label>
+
+          <textarea
+            id="description"
+            name="description"
+            [(ngModel)]="description"
+            rows="4"
+            maxlength="500"
+          ></textarea>
+
+          <small>
+            {{ description.length }}/500 characters
+          </small>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-buttons">
+
+          <a routerLink="/dashboard" class="cancel-btn">
+            Cancel
+          </a>
+
+          <button
+            type="submit"
+            class="submit-btn"
+            [disabled]="saving() || expenseForm.invalid"
+          >
+
+            {{ saving() ? 'Updating...' : 'Update Expense' }}
+
+          </button>
+
+        </div>
+
+      </form>
+
+    } @else {
+
+      <a routerLink="/dashboard" class="cancel-btn">
+        Back to Dashboard
+      </a>
+
+    }
+
+  </div>
+
+</div>

@@ -18,7 +18,11 @@ export const routes: Routes = [
 
   { path: 'register', component: Register },
 
-  { path: 'dashboard', component: Dashboard },
+  {
+  path: 'dashboard',
+  component: Dashboard,
+  canActivate: [authGuard]
+},
 
   {
     path: 'add-expense',
