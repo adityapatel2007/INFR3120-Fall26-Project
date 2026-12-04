@@ -16,12 +16,26 @@ var authRouter = require('./routes/auth');
 var protectedRouter = require('./routes/protected');
 var expenseRouter = require('./routes/expenses');
 
+const mongoose = require('mongoose');
+
 // Initialize Express
 var app = express();
 
 // Enable CORS for Angular
+const allowedOrigins = [
+  'http://localhost:4200',
+  process.env.FRONTEND_URL
+].filter(Boolean);
+
 app.use(cors({
-  origin: 'http://localhost:4200'
+  origin: function (origin, callback) {
+
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error('Origin not allowed by CORS'));
+  }
 }));
 
 // Connect to MongoDB
@@ -47,6 +61,18 @@ app.use('/users', usersRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/protected', protectedRouter);
 app.use('/api/expenses', expenseRouter);
+
+app.get('/api/health', function (req, res) {
+
+  const connected = mongoose.connection.readyState === 1;
+
+  res.status(connected ? 200 : 503).json({
+    status: connected ? 'healthy' : 'unavailable',
+    application: 'StudentWallet API',
+    database: connected ? 'connected' : 'disconnected'
+  });
+
+});
 
 // Catch 404 and forward to error handler
 app.use(function(req, res, next) {
