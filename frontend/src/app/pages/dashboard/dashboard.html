@@ -1,1 +1,162 @@
-<p>dashboard works!</p>
+<div class="dashboard-container">
+
+  <div class="dashboard-header">
+
+    <div>
+      <h1>My Dashboard</h1>
+      <p>Track and manage your student expenses.</p>
+    </div>
+
+    <a routerLink="/add-expense" class="add-btn">
+      + Add Expense
+    </a>
+
+  </div>
+
+  <!-- Loading message -->
+  @if (loading()) {
+    <div class="status-message">
+      Loading your expenses...
+    </div>
+  }
+
+  <!-- Error message -->
+  @else if (errorMessage()) {
+    <div class="error-message" role="alert">
+      {{ errorMessage() }}
+
+      <button (click)="loadExpenses()">
+        Try Again
+      </button>
+    </div>
+  }
+
+  @else {
+
+    <!-- Summary cards -->
+    <div class="summary-grid">
+
+      <div class="summary-card">
+        <h3>Total Spending</h3>
+        <h2 class="spending">
+          {{ totalSpending() | currency:'CAD':'symbol-narrow' }}
+        </h2>
+        <p>All recorded expenses</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>Total Expenses</h3>
+        <h2>{{ totalExpenses() }}</h2>
+        <p>Number of transactions</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>Average Expense</h3>
+        <h2 class="average">
+          {{ averageExpense() | currency:'CAD':'symbol-narrow' }}
+        </h2>
+        <p>Average per transaction</p>
+      </div>
+
+    </div>
+
+    <!-- Expense history -->
+    <div class="expense-section">
+
+      <h2>Expense History</h2>
+
+      @if (expenses().length === 0) {
+
+        <div class="empty-state">
+
+          <h3>No expenses yet</h3>
+
+          <p>
+            Start tracking your spending by adding
+            your first expense.
+          </p>
+
+          <a routerLink="/add-expense" class="add-btn">
+            Add Your First Expense
+          </a>
+
+        </div>
+
+      } @else {
+
+        <div class="table-container">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              @for (expense of expenses(); track expense._id) {
+
+                <tr>
+
+                  <td>{{ expense.name }}</td>
+
+                  <td class="amount">
+                    {{ expense.amount | currency:'CAD':'symbol-narrow' }}
+                  </td>
+
+                  <td>
+                    <span class="category">
+                      {{ expense.category }}
+                    </span>
+                  </td>
+
+                  <td>
+                    {{ expense.date | date:'MMM d, yyyy':'UTC' }}
+                  </td>
+
+                  <td>
+                    {{ expense.description || '—' }}
+                  </td>
+
+                  <td>
+                    <div class="action-buttons">
+
+                      <a
+                        [routerLink]="['/update-expense', expense._id]"
+                        class="edit-btn">
+                        Update
+                      </a>
+
+                      <a
+                        [routerLink]="['/delete-expense', expense._id]"
+                        class="delete-btn">
+                        Delete
+                      </a>
+
+                    </div>
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</div>
