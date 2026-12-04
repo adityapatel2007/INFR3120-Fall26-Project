@@ -7,22 +7,21 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
-
 var cors = require('cors');
-var app = express();
-
-app.use(cors({
-    origin: 'http://localhost:4200'
-}));
 
 // Import routes
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
-var authRouter = require('./routes/auth'); // Authentication router
-
+var authRouter = require('./routes/auth');
 var protectedRouter = require('./routes/protected');
 
+// Initialize Express
 var app = express();
+
+// Enable CORS for Angular
+app.use(cors({
+  origin: 'http://localhost:4200'
+}));
 
 // Connect to MongoDB
 connectDB().catch(function(error) {
@@ -44,7 +43,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 // Routes
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
-app.use('/api/auth', authRouter); // NEW: Authentication routes
+app.use('/api/auth', authRouter);
 app.use('/api/protected', protectedRouter);
 
 // Catch 404 and forward to error handler
